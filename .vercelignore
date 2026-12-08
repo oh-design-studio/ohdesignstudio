@@ -1,0 +1,7 @@
+# Exclude large backups, SQL dumps, and local migration artifacts from Vercel builds
+*.zip
+*.sql
+dumps/
+scripts/output/
+.env.local
+.env.*.local
