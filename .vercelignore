@@ -3,5 +3,6 @@
 *.sql
 dumps/
 scripts/output/
+images-raw/
 .env.local
 .env.*.local
