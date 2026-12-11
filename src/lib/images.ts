@@ -1,7 +1,7 @@
-const SUPABASE_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(
-  /\/+$/,
-  ""
-);
+const SUPABASE_URL = (
+  process.env.NEXT_PUBLIC_SUPABASE_URL ||
+  "https://nvyfpgwbqndsrrqkeona.supabase.co"
+).replace(/\/+$/, "");
 
 /**
  * Builds a public Supabase Storage URL from a bucket name and relative object path.
