@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
@@ -73,10 +74,11 @@ export default function ReviewsSection() {
 
             <div className="flex flex-col gap-4">
               {current.logoSrc ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
+                <Image
                   src={current.logoSrc}
                   alt={current.brandLabel}
+                  width={160}
+                  height={48}
                   className="h-12 w-auto object-contain object-left"
                 />
               ) : (

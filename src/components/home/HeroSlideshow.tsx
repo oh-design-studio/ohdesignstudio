@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Container from "@/components/layout/Container";
 
@@ -13,49 +14,48 @@ export interface HeroSlide {
   alt: string;
 }
 
-// Replace titles, hrefs, and image filenames once the 6 slideshow images are in public/images/slideshow/
 const SLIDES: HeroSlide[] = [
   {
     id: "01",
-    title: "Folk yatra",
-    href: "/portfolio/folk-yatra",
-    image: "/images/slideshow/slide-1.webp",
-    alt: "Folk yatra branding project",
+    title: "Microsoft",
+    href: "/portfolio/microsoft",
+    image: "/images/homepage/1.webp",
+    alt: "Microsoft branding project",
   },
   {
     id: "02",
-    title: "Slide 02",
-    href: "/portfolio",
-    image: "/images/slideshow/slide-2.webp",
-    alt: "Featured branding project 2",
+    title: "Taj Aguada",
+    href: "/portfolio/taj-aguada",
+    image: "/images/homepage/2.webp",
+    alt: "Taj Aguada branding project",
   },
   {
     id: "03",
-    title: "Slide 03",
-    href: "/portfolio",
-    image: "/images/slideshow/slide-3.webp",
-    alt: "Featured branding project 3",
+    title: "Welspun",
+    href: "/portfolio/welspun",
+    image: "/images/homepage/3.webp",
+    alt: "Welspun branding project",
   },
   {
     id: "04",
-    title: "Slide 04",
-    href: "/portfolio",
-    image: "/images/slideshow/slide-4.webp",
-    alt: "Featured branding project 4",
+    title: "Folk yatra",
+    href: "/portfolio/folk-yatra",
+    image: "/images/homepage/4.webp",
+    alt: "Folk yatra branding project",
   },
   {
     id: "05",
-    title: "Slide 05",
-    href: "/portfolio",
-    image: "/images/slideshow/slide-5.webp",
-    alt: "Featured branding project 5",
+    title: "Zener Maritime",
+    href: "/portfolio/zener-maritime",
+    image: "/images/homepage/5.webp",
+    alt: "Zener Maritime branding project",
   },
   {
     id: "06",
-    title: "Slide 06",
-    href: "/portfolio",
-    image: "/images/slideshow/slide-6.webp",
-    alt: "Featured branding project 6",
+    title: "Nobu.",
+    href: "/portfolio/nobu-london",
+    image: "/images/homepage/6.webp",
+    alt: "Nobu branding project",
   },
 ];
 
@@ -78,11 +78,13 @@ export default function HeroSlideshow() {
       className="relative w-full h-[500px] md:h-[600px] lg:h-[660px] overflow-hidden bg-neutral-900 text-white"
     >
       {/* Background Image */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={current.image}
         alt={current.alt}
-        className="absolute inset-0 w-full h-full object-cover"
+        fill
+        priority={activeIndex === 0}
+        sizes="100vw"
+        className="object-cover"
       />
 
       {/* Dark Readability Overlay */}

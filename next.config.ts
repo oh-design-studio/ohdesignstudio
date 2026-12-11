@@ -5,7 +5,14 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    // Local NAT64 networks (e.g. 64:ff9b::/96) map Cloudflare/Supabase IPv4s into reserved IPv6 prefixes.
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
     remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "nvyfpgwbqndsrrqkeona.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
       {
         protocol: "https",
         hostname: "**.supabase.co",

@@ -2,27 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { parseSqlDumpTables, type SqlRow } from "./lib/sql-dump-parser";
+import { createUrlRewriter, loadUrlMap } from "./lib/url-rewriter";
 
 function getFlagValue(flag: string): string | undefined {
   const idx = process.argv.indexOf(flag);
   return idx !== -1 ? process.argv[idx + 1] : undefined;
 }
 
-function loadUrlMap(): Record<string, string> {
-  const p = path.resolve(process.cwd(), "scripts", "output", "url-map.json");
-  if (!fs.existsSync(p)) return {};
-  return JSON.parse(fs.readFileSync(p, "utf8")) as Record<string, string>;
-}
-
-function rewriteAssetUrls(input: string, urlMap: Record<string, string>): string {
-  if (!input) return input;
-  let out = input;
-  for (const [oldUrl, newUrl] of Object.entries(urlMap)) {
-    if (out.includes(oldUrl)) {
-      out = out.split(oldUrl).join(newUrl);
-    }
-  }
-  return out;
+function extractDfiPath(dfiValue: string | undefined): string | undefined {
+  if (!dfiValue) return undefined;
+  const match = dfiValue.match(/"(\/?\d{4}\/\d{2}\/[^",]+)(?:,(\/?\d{4}\/\d{2}\/[^"]+))?"/);
+  return match?.[2] || match?.[1];
 }
 
 function stripHtml(html: string): string {
@@ -42,6 +32,7 @@ async function main() {
   }
 
   const urlMap = loadUrlMap();
+  const rewriter = createUrlRewriter(urlMap);
   const tables = await parseSqlDumpTables(sqlPath, [
     "wp_posts",
     "wp_postmeta",
@@ -120,8 +111,18 @@ async function main() {
       const thumbMeta = thumbId ? metaByPostId.get(thumbId) : undefined;
 
       const rawFeaturedUrl = thumbRow?.guid ? String(thumbRow.guid) : "";
-      const featuredImage = rewriteAssetUrls(rawFeaturedUrl, urlMap);
-      const contentHtml = rewriteAssetUrls(String(p.post_content ?? ""), urlMap);
+      let featuredImage = rewriter.rewrite(rawFeaturedUrl);
+      if (!featuredImage.includes(".supabase.co/") && thumbMeta?._wp_attached_file) {
+        featuredImage =
+          rewriter.resolveBlogPath(thumbMeta._wp_attached_file) || featuredImage;
+      }
+      if (!featuredImage.includes(".supabase.co/")) {
+        const dfiPath = extractDfiPath(meta.dfiFeatured);
+        if (dfiPath) {
+          featuredImage = rewriter.resolveBlogPath(dfiPath) || featuredImage;
+        }
+      }
+      const contentHtml = rewriter.rewrite(String(p.post_content ?? ""));
       const rawExcerpt = String(p.post_excerpt ?? "").trim();
       const excerpt =
         rawExcerpt || stripHtml(contentHtml).slice(0, 220);
@@ -156,6 +157,10 @@ async function main() {
       };
     });
 
+  const unmappedFeatured = blogPosts
+    .filter((b) => b.featured_image && !b.featured_image.includes(".supabase.co/"))
+    .map((b) => ({ slug: b.slug, featured_image: b.featured_image }));
+
   if (dryRun) {
     console.log(
       JSON.stringify(
@@ -166,6 +171,11 @@ async function main() {
           publishedCount: blogPosts.filter((b) => b.status === "publish").length,
           draftCount: blogPosts.filter((b) => b.status === "draft").length,
           withFeaturedImage: blogPosts.filter((b) => b.featured_image !== "").length,
+          supabaseFeaturedImages: blogPosts.filter((b) =>
+            b.featured_image.includes(".supabase.co/")
+          ).length,
+          unmappedFeaturedCount: unmappedFeatured.length,
+          unmappedFeaturedSample: unmappedFeatured.slice(0, 10),
           sampleSlugs: blogPosts.slice(0, 5).map((b) => ({
             slug: b.slug,
             title: b.title,
@@ -191,16 +201,22 @@ async function main() {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 
-  const { error } = await supabase
-    .from("blog_posts")
-    .upsert(blogPosts, { onConflict: "legacy_wp_id" });
+  const BATCH_SIZE = 50;
+  for (let i = 0; i < blogPosts.length; i += BATCH_SIZE) {
+    const batch = blogPosts.slice(i, i + BATCH_SIZE);
+    const { error } = await supabase
+      .from("blog_posts")
+      .upsert(batch, { onConflict: "legacy_wp_id" });
 
-  if (error) {
-    console.error("Failed to upsert blog_posts:", error.message);
-    process.exit(1);
+    if (error) {
+      console.error(`Failed to upsert blog_posts batch ${i / BATCH_SIZE + 1}:`, error.message);
+      process.exit(1);
+    }
   }
 
-  console.log(`Migrated ${blogPosts.length} WordPress blog posts to Supabase.`);
+  console.log(
+    `Migrated ${blogPosts.length} WordPress blog posts to Supabase (${blogPosts.filter((b) => b.featured_image.includes(".supabase.co/")).length} with Supabase featured images, ${unmappedFeatured.length} unmapped).`
+  );
 }
 
 main().catch((err) => {

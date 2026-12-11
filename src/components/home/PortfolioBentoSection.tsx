@@ -1,24 +1,81 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import Section from "@/components/layout/Section";
+import { portfolioImage } from "@/lib/images";
 
 interface BentoProject {
   id: string;
   title: string;
   subtitle: string;
   slug: string;
+  image: string;
 }
 
 const PROJECTS: BentoProject[] = [
-  { id: "01", title: "Project 01", subtitle: "Brand Identity", slug: "/portfolio" },
-  { id: "02", title: "Project 02", subtitle: "Hospitality Branding", slug: "/portfolio" },
-  { id: "03", title: "Project 03", subtitle: "Interior & Space", slug: "/portfolio" },
-  { id: "04", title: "Project 04", subtitle: "Environmental Graphics", slug: "/portfolio" },
-  { id: "05", title: "Project 05", subtitle: "Food Packaging", slug: "/portfolio" },
-  { id: "06", title: "Project 06", subtitle: "Beverage Packaging", slug: "/portfolio" },
-  { id: "07", title: "Project 07", subtitle: "Campaign & Outdoor", slug: "/portfolio" },
-  { id: "08", title: "Project 08", subtitle: "Print & Foil Emboss", slug: "/portfolio" },
-  { id: "09", title: "Mother Earth", subtitle: "Cosmetic Packaging", slug: "/portfolio" },
+  {
+    id: "01",
+    title: "Punjab Sind",
+    subtitle: "Packaging",
+    slug: "/portfolio/punjab-sind-1",
+    image: "img_69c2349d63c77.webp",
+  },
+  {
+    id: "02",
+    title: "Taj Aguada",
+    subtitle: "Publication",
+    slug: "/portfolio/taj-aguada-1",
+    image: "img_69b6b098f2488.webp",
+  },
+  {
+    id: "03",
+    title: "The Leela",
+    subtitle: "Hospitality",
+    slug: "/portfolio/the-leela-1",
+    image: "img_69b6affd47267.webp",
+  },
+  {
+    id: "04",
+    title: "Duraroof",
+    subtitle: "Space Design",
+    slug: "/portfolio/duraroof-1",
+    image: "img_69b6aebca4164.webp",
+  },
+  {
+    id: "05",
+    title: "Mast Masala",
+    subtitle: "Packaging",
+    slug: "/portfolio/mast-masala-1",
+    image: "img_69b6abfcea050.webp",
+  },
+  {
+    id: "06",
+    title: "Clap",
+    subtitle: "Packaging Design",
+    slug: "/portfolio/clap",
+    image: "img_69a407f6a5551.webp",
+  },
+  {
+    id: "07",
+    title: "Kissht",
+    subtitle: "Branding",
+    slug: "/portfolio/kissht",
+    image: "img_6993e297ccab3.webp",
+  },
+  {
+    id: "08",
+    title: "Niton",
+    subtitle: "Brochure",
+    slug: "/portfolio/niton",
+    image: "img_6992a3650cc79.webp",
+  },
+  {
+    id: "09",
+    title: "Mother Earth",
+    subtitle: "Cosmetic Packaging",
+    slug: "/portfolio/mother-earth",
+    image: "img_699da0ebd3596.webp",
+  },
 ];
 
 function BentoCard({
@@ -33,10 +90,23 @@ function BentoCard({
   return (
     <Link
       href={project.slug}
-      className={`group relative block w-full overflow-hidden bg-neutral-200 ${className}`}
+      className={`group relative block w-full overflow-hidden bg-neutral-900 ${className}`}
     >
-      {/* Placeholder Surface */}
-      <div className="absolute inset-0 bg-gradient-to-br from-neutral-200 via-neutral-300 to-neutral-400" />
+      {/* Project Image */}
+      <Image
+        src={portfolioImage(project.image)}
+        alt={project.title}
+        fill
+        sizes={
+          large
+            ? "(max-width: 768px) 100vw, 66vw"
+            : "(max-width: 768px) 100vw, 33vw"
+        }
+        className="object-cover"
+      />
+
+      {/* Readability Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/60" />
 
       {/* Card Labels */}
       <div
@@ -46,14 +116,14 @@ function BentoCard({
       >
         <div>
           <h3
-            className={`font-display font-bold text-neutral-900 ${
+            className={`font-display font-bold text-white ${
               large ? "text-3xl md:text-4xl" : "text-xl md:text-2xl"
             }`}
           >
             {project.title}
           </h3>
           <p
-            className={`text-neutral-700 mt-1 ${
+            className={`text-white/80 mt-1 ${
               large ? "text-base md:text-lg" : "text-sm"
             }`}
           >
@@ -61,7 +131,7 @@ function BentoCard({
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-neutral-900">
+        <div className="flex items-center gap-2 text-white">
           <span className="text-xs font-bold uppercase tracking-widest">
             {large ? "View Work" : "View"}
           </span>

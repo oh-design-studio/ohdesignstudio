@@ -203,3 +203,29 @@ CREATE POLICY "Admins can read contact_submissions"
 CREATE POLICY "Admins can view admin_users"
   ON public.admin_users FOR SELECT
   USING (auth.uid() = id OR public.is_admin());
+
+-- ============================================================================
+-- 8. Role Grants (required alongside RLS for anon / authenticated / service_role)
+-- ============================================================================
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+
+GRANT SELECT ON TABLE
+  public.pages,
+  public.page_contents,
+  public.page_sections,
+  public.blog_posts
+TO anon, authenticated;
+
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON TABLE
+  public.pages,
+  public.page_contents,
+  public.page_sections,
+  public.blog_posts,
+  public.contact_submissions,
+  public.admin_users
+TO authenticated;
+
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_admin() TO anon, authenticated, service_role;

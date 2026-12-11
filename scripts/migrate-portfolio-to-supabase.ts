@@ -2,28 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { parseSqlDumpTables, type SqlRow } from "./lib/sql-dump-parser";
+import { createUrlRewriter, loadUrlMap } from "./lib/url-rewriter";
 
 function getFlagValue(flag: string): string | undefined {
   const idx = process.argv.indexOf(flag);
   return idx !== -1 ? process.argv[idx + 1] : undefined;
-}
-
-function loadUrlMap(): Record<string, string> {
-  const p = path.resolve(process.cwd(), "scripts", "output", "url-map.json");
-  if (!fs.existsSync(p)) return {};
-  return JSON.parse(fs.readFileSync(p, "utf8")) as Record<string, string>;
-}
-
-function rewriteAssetUrls(input: string, urlMap: Record<string, string>): string {
-  if (!input) return input;
-  let out = input;
-  // Direct key replacement for exact URLs and embedded HTML src attributes
-  for (const [oldUrl, newUrl] of Object.entries(urlMap)) {
-    if (out.includes(oldUrl)) {
-      out = out.split(oldUrl).join(newUrl);
-    }
-  }
-  return out;
 }
 
 function extractMetaOverrides(phpPath: string): Record<string, { title: string; description: string }> {
@@ -82,6 +65,7 @@ async function main() {
     path.join(legacyRoot, "portfolio_schema.php")
   );
   const urlMap = loadUrlMap();
+  const rewriter = createUrlRewriter(urlMap);
 
   const tables = await parseSqlDumpTables(sqlPath, [
     "pages",
@@ -95,7 +79,7 @@ async function main() {
     if (pid) {
       contentByPageId.set(
         pid,
-        rewriteAssetUrls(String(row.html_content ?? ""), urlMap)
+        rewriter.rewrite(String(row.html_content ?? ""))
       );
     }
   }
@@ -115,8 +99,8 @@ async function main() {
       title: String(p.title ?? ""),
       slug,
       subtitle: String(p.subtitle ?? ""),
-      section_image: rewriteAssetUrls(String(p.section_image ?? ""), urlMap),
-      details_banner: rewriteAssetUrls(String(p.details_banner ?? ""), urlMap),
+      section_image: rewriter.rewrite(String(p.section_image ?? "")),
+      details_banner: rewriter.rewrite(String(p.details_banner ?? "")),
       work_type: String(p.work_type ?? ""),
       company_name: String(p.company_name ?? ""),
       brand_description: String(p.brand_description ?? ""),
@@ -189,7 +173,7 @@ async function main() {
         sections.map((s, idx) => ({
           page_id: upserted.id,
           layout: String(s.layout ?? "full_image"),
-          image: s.image ? rewriteAssetUrls(String(s.image), urlMap) : null,
+          image: s.image ? rewriter.rewrite(String(s.image)) : null,
           content: s.content ? String(s.content) : null,
           section_order: Number(s.section_order ?? idx + 1),
         }))

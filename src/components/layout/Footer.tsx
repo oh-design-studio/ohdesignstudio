@@ -217,8 +217,8 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="overflow-hidden pt-4">
-            <h2 className="font-display text-black text-[clamp(4.5rem,20vw,19rem)] leading-[0.82] font-bold text-center tracking-tighter select-none">
+          <div className="overflow-hidden pt-6 md:pt-8">
+            <h2 className="font-display text-black text-[clamp(4.5rem,20vw,19rem)] leading-[0.82] font-bold text-center tracking-tighter select-none translate-y-[28%]">
               let’s talk
             </h2>
           </div>

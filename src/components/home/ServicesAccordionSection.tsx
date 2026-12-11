@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import Container from "@/components/layout/Container";
 
 interface ServicePanel {
@@ -13,7 +14,8 @@ interface ServicePanel {
   ctaLabel: string;
   ctaHref: string;
   bgClass: string;
-  imagePlaceholderLabel: string;
+  image: string;
+  imageAlt: string;
 }
 
 const SERVICE_PANELS: ServicePanel[] = [
@@ -27,7 +29,8 @@ const SERVICE_PANELS: ServicePanel[] = [
     ctaLabel: "Explore Branding",
     ctaHref: "/brand-identity-design",
     bgClass: "bg-[#FFE6E6]",
-    imagePlaceholderLabel: "Brand Strategy Visual",
+    image: "/images/homepage/branding.webp",
+    imageAlt: "Brand Strategy visual",
   },
   {
     id: "digital",
@@ -39,7 +42,8 @@ const SERVICE_PANELS: ServicePanel[] = [
     ctaLabel: "See Digital",
     ctaHref: "/social-media-marketing-agency",
     bgClass: "bg-[#FDE2C8]",
-    imagePlaceholderLabel: "Digital Services Visual",
+    image: "/images/homepage/digital.webp",
+    imageAlt: "Digital Services visual",
   },
   {
     id: "packaging",
@@ -47,23 +51,25 @@ const SERVICE_PANELS: ServicePanel[] = [
     tabLabel: "PACKAGING",
     title: "Packaging Design",
     description:
-      "We create tactile, shelf-defining packaging systems that turn everyday products into memorable brand experiences across retail and digital.",
-    ctaLabel: "Explore Packaging",
+      "We create packaging that does more than contain a product: it defines the brand. From shelf impact to unboxing experience, we focus on details that influence choice.",
+    ctaLabel: "View Packaging",
     ctaHref: "/packaging-design-company-india",
     bgClass: "bg-[#FDF3B6]",
-    imagePlaceholderLabel: "Packaging Design Visual",
+    image: "/images/homepage/packaging.webp",
+    imageAlt: "Packaging Design visual",
   },
   {
     id: "spatial",
     eyebrow: "04 — Service",
     tabLabel: "SPATIAL",
-    title: "Spatial Design",
+    title: "Spatial Designs",
     description:
-      "We translate brand identity into physical environments—shaping offices, hospitality spaces, and retail experiences with unmistakable presence.",
-    ctaLabel: "Explore Spatial",
+      "We design immersive spaces where form, function, and narrative come together seamlessly. Each environment is thoughtfully curated to evoke experience, emotion, and meaning.",
+    ctaLabel: "Visit Spaces",
     ctaHref: "/environmental-graphics-space-branding",
     bgClass: "bg-[#DCEBFF]",
-    imagePlaceholderLabel: "Spatial Design Visual",
+    image: "/images/homepage/space-design.webp",
+    imageAlt: "Spatial Designs visual",
   },
 ];
 
@@ -128,10 +134,16 @@ export default function ServicesAccordionSection() {
                     </Link>
                   </div>
 
-                  {/* Right Visual Placeholder Column */}
-                  <div className="col-span-6 h-full flex items-center justify-center">
-                    <div className="w-full h-full bg-black/10 flex items-center justify-center text-sm font-medium text-neutral-700">
-                      {panel.imagePlaceholderLabel}
+                  {/* Right Visual Column */}
+                  <div className="col-span-6 h-full min-h-0 py-4 flex items-center justify-center">
+                    <div className="relative w-full h-full overflow-hidden bg-black/5">
+                      <Image
+                        src={panel.image}
+                        alt={panel.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 45vw"
+                        className="object-cover"
+                      />
                     </div>
                   </div>
                 </div>
@@ -161,8 +173,14 @@ export default function ServicesAccordionSection() {
               >
                 {panel.ctaLabel}
               </Link>
-              <div className="mt-8 w-full aspect-[4/3] bg-black/10 flex items-center justify-center text-sm font-medium text-neutral-700">
-                {panel.imagePlaceholderLabel}
+              <div className="relative mt-8 w-full aspect-[4/3] overflow-hidden bg-black/5">
+                <Image
+                  src={panel.image}
+                  alt={panel.imageAlt}
+                  fill
+                  sizes="100vw"
+                  className="object-cover"
+                />
               </div>
             </Container>
           </div>

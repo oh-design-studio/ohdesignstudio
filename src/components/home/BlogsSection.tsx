@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
+import { blogImage } from "@/lib/images";
 
 interface BlogCardItem {
   id: string;
@@ -17,45 +19,57 @@ interface BlogCardItem {
 const BLOG_POSTS: BlogCardItem[] = [
   {
     id: "1",
-    title: "Office Branding: Bringing The Brand To Life In Workplace",
+    title:
+      "Top Branding and Digital Marketing Agencies in India: 10 Creative Partners Transforming Modern Brands",
     excerpt:
-      "Office branding: OH! Design Studio weaves branding & inspiration in office space. Internal branding for the team is...",
-    slug: "/blog",
+      "In today's highly competitive business landscape, building a successful brand requires much more than an attractive logo...",
+    slug: "/blog/top-branding-and-digital-marketing-agencies-in-india",
+    image: "2026/12/blog-40-optimized.webp",
   },
   {
     id: "2",
-    title: "37 Inspirational Branding Quotes",
+    title:
+      "India's Top 10 Social Media Marketing Agencies in 2026: The Ultimate Guide for Growing Brands",
     excerpt:
-      '"...branding is your fundamental promise of whom you serve, how you make them feel and what’s different about how you del...',
-    slug: "/blog",
+      "Looking for the best social media marketing agencies in India? Compare 10 leading agencies, their services, strengths...",
+    slug: "/blog/top-10-social-media-marketing-agencies-in-india",
+    image: "2026/10/blog-34-optimized.webp",
   },
   {
     id: "3",
-    title: "5 Key Elements of Website (Re)design Process for Brand Building",
+    title:
+      "Beyond the Box: The Ultimate Guide to Sweet Box Packaging Design That Sells",
     excerpt:
-      "An introduction of some key elements of website design process with a focus on brand building by using OH! Design Studio...",
-    slug: "/blog",
+      "Explore Sweet Box Packaging Design ideas, trends and strategies for creating premium, functional and memorable mithai...",
+    slug: "/blog/sweet-box-packaging-design",
+    image: "2026/09/blog-01-optimized-2.webp",
   },
   {
     id: "4",
-    title: "How Packaging Design Influences Buying Decisions",
+    title:
+      "Beyond Brochures: The Best Catalogue Design Ideas to Transform Product Presentation",
     excerpt:
-      "Strategic packaging turns first impressions into lasting brand recall across retail shelves and digital storefronts...",
-    slug: "/blog",
+      "Explore the best catalogue design ideas for modern brands, from creative layouts and photography to digital features...",
+    slug: "/blog/best-catalogue-design",
+    image: "2026/08/blog-26-2-optimized.webp",
   },
   {
     id: "5",
-    title: "Designing Coffee Table Books That Tell Brand Stories",
+    title:
+      "Best Branding Agencies in Mumbai: The Creative Minds Shaping India's Most Memorable Brands",
     excerpt:
-      "Editorial pacing, tactile paper choices, and archival photography come together to preserve corporate heritage...",
-    slug: "/blog",
+      "In today's highly competitive business environment, branding has become much more than designing a logo or choosing a...",
+    slug: "/blog/branding-agencies-in-mumbai",
+    image: "2026/07/blog-banner-04.jpg-optimized.webp",
   },
   {
     id: "6",
-    title: "Building Visual Consistency Across Brand Touchpoints",
+    title:
+      "Beyond the Bottle: How Beverage Packaging Design Shapes Modern Drink Brands",
     excerpt:
-      "From brand guidelines to digital campaigns, consistent visual systems build long-term recognition and trust...",
-    slug: "/blog",
+      "In today's crowded beverage market, great taste alone cannot build a successful brand. Consumers face countless options...",
+    slug: "/blog/beverage-packaging-design",
+    image: "2026/07/blog-19-banner.jpg-optimized.webp",
   },
 ];
 
@@ -98,14 +112,15 @@ export default function BlogsSection() {
                 key={post.id}
                 className="bg-white rounded-xl overflow-hidden shadow-[0_5px_20px_rgba(0,0,0,0.08)] flex flex-col"
               >
-                {/* Image Placeholder */}
-                <div className="w-full h-[220px] bg-neutral-200 flex items-center justify-center text-xs font-medium text-neutral-500">
+                {/* Blog Cover */}
+                <div className="relative w-full h-[220px] bg-neutral-200 flex items-center justify-center text-xs font-medium text-neutral-500 overflow-hidden">
                   {post.image ? (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src={post.image}
+                    <Image
+                      src={blogImage(post.image)}
                       alt={post.title}
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
                     />
                   ) : (
                     <span>Blog Cover Placeholder</span>
