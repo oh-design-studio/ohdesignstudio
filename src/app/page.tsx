@@ -1,11 +1,11 @@
-import HeroSection from "@/components/home/HeroSection";
-import HeroSlideshow from "@/components/home/HeroSlideshow";
-import StatsSection from "@/components/home/StatsSection";
-import PortfolioBentoSection from "@/components/home/PortfolioBentoSection";
-import ServicesAccordionSection from "@/components/home/ServicesAccordionSection";
-import TrustedClientsSection from "@/components/home/TrustedClientsSection";
-import ReviewsSection from "@/components/home/ReviewsSection";
-import BlogsSection from "@/components/home/BlogsSection";
+import HeroSection from "@/sections/home/HeroSection";
+import HeroSlideshow from "@/sections/home/HeroSlideshow";
+import StatsSection from "@/sections/home/StatsSection";
+import PortfolioBentoSection from "@/sections/home/PortfolioBentoSection";
+import ServicesAccordionSection from "@/sections/home/ServicesAccordionSection";
+import TrustedClientsSection from "@/sections/home/TrustedClientsSection";
+import ReviewsSection from "@/sections/home/ReviewsSection";
+import BlogsSection from "@/sections/home/BlogsSection";
 
 export default function Home() {
   return (
