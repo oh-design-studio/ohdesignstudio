@@ -5,6 +5,7 @@
 @theme inline {
   --font-display: var(--font-bricolage);
   --font-body: var(--font-dm-sans);
+  --font-nav: var(--font-anton);
 }
 
 :root {
