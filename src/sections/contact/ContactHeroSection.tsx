@@ -5,7 +5,7 @@ import { Separator } from "@/components/ui/separator";
 export default function ContactHeroSection() {
   return (
     <div className="pt-[var(--header-h)]">
-      <section className="relative w-full h-[min(calc(100vh-var(--header-h)),700px)] min-h-[480px] flex items-end pb-10 md:pb-14 overflow-hidden bg-neutral-900">
+      <section className="relative w-full h-[calc(100vh-var(--header-h))] flex items-end pb-10 md:pb-14 overflow-hidden bg-neutral-900">
         {/* Background Image */}
         <Image
           src="/images/contact/office.webp"
