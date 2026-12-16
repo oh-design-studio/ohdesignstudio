@@ -193,7 +193,7 @@ export default function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-[60] bg-[#FCF0D6] text-[#262626] flex"
+          className="fixed inset-0 z-[60] bg-black text-white flex"
         >
           <div className="w-full h-full grid grid-rows-[1fr_auto_1fr] px-6 py-6 sm:px-10 sm:py-8 overflow-y-auto">
             {/* Top Right Close Icon */}
@@ -202,7 +202,7 @@ export default function Navbar() {
                 type="button"
                 onClick={closeMenu}
                 aria-label="Close navigation menu"
-                className="p-2 text-[#262626] hover:opacity-60 cursor-pointer"
+                className="p-2 text-white hover:text-[#F8E01F] cursor-pointer"
               >
                 <X className="w-7 h-7 md:w-8 md:h-8" strokeWidth={1.75} />
               </button>
@@ -239,7 +239,7 @@ export default function Navbar() {
                           <Link
                             href={item.href}
                             onClick={closeMenu}
-                            className="font-nav inline-block text-[3.65rem] sm:text-[4.25rem] md:text-[4.5rem] font-normal uppercase tracking-[-0.02em] leading-[0.94] whitespace-nowrap text-[#262626] hover:opacity-60"
+                            className="font-nav inline-block text-[3.65rem] sm:text-[4.25rem] md:text-[4.5rem] font-normal uppercase tracking-[-0.02em] leading-[0.94] whitespace-nowrap text-white hover:text-[#F8E01F]"
                           >
                             {item.label}
                           </Link>
@@ -265,11 +265,10 @@ export default function Navbar() {
                             setOpenSubmenu(isSubmenuOpen ? null : item.label)
                           }
                           aria-expanded={isSubmenuOpen}
-                          className={`md:hidden font-nav inline-block text-[3.65rem] sm:text-[4.25rem] font-normal uppercase tracking-[-0.02em] leading-[0.94] whitespace-nowrap cursor-pointer ${
-                            isSubmenuOpen
-                              ? "opacity-55"
-                              : "text-[#262626] hover:opacity-55"
-                          }`}
+                          className={`md:hidden font-nav inline-block text-[3.65rem] sm:text-[4.25rem] font-normal uppercase tracking-[-0.02em] leading-[0.94] whitespace-nowrap cursor-pointer ${isSubmenuOpen
+                            ? "text-[#F8E01F]"
+                            : "text-white hover:text-[#F8E01F]"
+                            }`}
                         >
                           {item.label}
                         </button>
@@ -278,26 +277,25 @@ export default function Navbar() {
                         <Link
                           href={item.href}
                           onClick={closeMenu}
-                          className={`hidden md:inline-block font-nav text-[4.5rem] font-normal uppercase tracking-[-0.02em] leading-[0.94] whitespace-nowrap ${
-                            isSubmenuOpen
-                              ? "opacity-55"
-                              : "text-[#262626] hover:opacity-55"
-                          }`}
+                          className={`hidden md:inline-block font-nav text-[4.5rem] font-normal uppercase tracking-[-0.02em] leading-[0.94] whitespace-nowrap ${isSubmenuOpen
+                            ? "text-[#F8E01F]"
+                            : "text-white hover:text-[#F8E01F]"
+                            }`}
                         >
                           {item.label}
                         </Link>
 
                         {/* Mobile Centered Inline Accordion (static, single-open) */}
                         {isSubmenuOpen && (
-                          <ul className="md:hidden w-[280px] sm:w-[320px] my-3.5 border-t border-b border-[#262626]/25 divide-y divide-[#262626]/10 text-left">
+                          <ul className="md:hidden w-[280px] sm:w-[320px] my-3.5 border-t border-b border-white/25 divide-y divide-white/15 text-left">
                             {item.children!.map((child) => (
                               <li key={child.href}>
                                 <Link
                                   href={child.href}
                                   onClick={closeMenu}
-                                  className="flex items-center gap-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-[#262626] hover:opacity-60"
+                                  className="group flex items-center gap-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-white hover:text-[#F8E01F]"
                                 >
-                                  <span className="text-[10px] font-normal tracking-normal text-[#262626]/45 w-4 shrink-0">
+                                  <span className="text-[10px] font-normal tracking-normal text-white/50 group-hover:text-[#F8E01F] w-4 shrink-0">
                                     {child.num}
                                   </span>
                                   <span>{child.label}</span>
@@ -334,23 +332,22 @@ export default function Navbar() {
                   return (
                     <div className="hidden md:block absolute left-full top-1/2 -translate-y-1/2 pl-10 lg:pl-14 z-20">
                       <div className={isDense ? "w-[300px] lg:w-[340px]" : "w-[270px] lg:w-[300px]"}>
-                        <ul className="border-t border-[#262626]/20">
+                        <ul className="border-t border-white/20">
                           {activeItem.children.map((child) => (
                             <li
                               key={child.href}
                               onMouseEnter={() => setHoveredChild(child)}
-                              className="border-b border-[#262626]/20"
+                              className="border-b border-white/20"
                             >
                               <Link
                                 href={child.href}
                                 onClick={closeMenu}
-                                className={`flex items-center gap-4 uppercase text-[#262626] hover:opacity-60 whitespace-nowrap ${
-                                  isDense
-                                    ? "py-1.5 text-xs lg:text-[13px] font-medium tracking-[0.12em]"
-                                    : "py-3 text-sm lg:text-base font-medium tracking-[0.16em]"
-                                }`}
+                                className={`group flex items-center gap-4 uppercase text-white hover:text-[#F8E01F] whitespace-nowrap ${isDense
+                                  ? "py-1.5 text-xs lg:text-[13px] font-medium tracking-[0.12em]"
+                                  : "py-3 text-sm lg:text-base font-medium tracking-[0.16em]"
+                                  }`}
                               >
-                                <span className="text-[11px] font-normal tracking-normal text-[#262626]/50 w-5 shrink-0">
+                                <span className="text-[11px] font-normal tracking-normal text-white/50 group-hover:text-[#F8E01F] w-5 shrink-0">
                                   {child.num}
                                 </span>
                                 <span>{child.label}</span>
@@ -363,23 +360,23 @@ export default function Navbar() {
                         <Link
                           href={previewHref}
                           onClick={closeMenu}
-                          className="mt-4 block bg-white p-2 rounded-md shadow-sm border border-[#262626]/10"
+                          className="mt-4 block bg-[#121210] p-2 rounded-md border border-[#F8E01F]/35"
                         >
-                          <div className="grid grid-cols-12 h-28 overflow-hidden bg-[#F7F1E5]">
+                          <div className="grid grid-cols-12 h-28 overflow-hidden bg-[#191916] rounded-xs">
                             <div className="col-span-5 p-3 flex flex-col justify-between text-left">
-                              <span className="text-[8px] uppercase tracking-widest text-[#262626]/60">
+                              <span className="text-[8px] font-medium uppercase tracking-widest text-white/55">
                                 STUDIO /
                               </span>
                               <div>
-                                <p className="text-xs font-bold leading-tight uppercase text-[#262626]">
+                                <p className="font-display text-xs font-bold leading-tight uppercase text-[#F8E01F]">
                                   {previewTitle}
                                 </p>
                               </div>
-                              <span className="text-[8px] uppercase tracking-widest text-[#262626]/55">
+                              <span className="text-[8px] font-medium uppercase tracking-widest text-white/45">
                                 RECENT WORKS
                               </span>
                             </div>
-                            <div className="col-span-7 relative h-full">
+                            <div className="col-span-7 relative h-full bg-neutral-900">
                               <Image
                                 src={previewImage}
                                 alt={previewTitle}
@@ -389,7 +386,7 @@ export default function Navbar() {
                               />
                             </div>
                           </div>
-                          <div className="pt-2 px-1 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.1em] text-[#262626]">
+                          <div className="pt-2 px-1 flex items-center text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F8E01F]">
                             <span>PROJECT PREVIEW / {previewCaption}</span>
                           </div>
                         </Link>
@@ -401,7 +398,7 @@ export default function Navbar() {
             </div>
 
             {/* Bottom Corner Meta & Contact */}
-            <div className="self-end w-full flex flex-wrap items-end justify-between gap-4 text-sm sm:text-base font-medium text-[#262626]">
+            <div className="self-end w-full flex flex-wrap items-end justify-between gap-4 text-sm sm:text-base font-medium text-white">
               <span>2026</span>
 
               <div className="flex flex-col items-end text-right gap-3">
@@ -415,7 +412,7 @@ export default function Navbar() {
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      fill="#262626"
+                      fill="#FFFFFF"
                       className="w-7 h-7 sm:w-8 sm:h-8"
                       viewBox="-143 145 512 512"
                     >
@@ -437,7 +434,7 @@ export default function Navbar() {
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      fill="#262626"
+                      fill="#FFFFFF"
                       className="w-7 h-7 sm:w-8 sm:h-8"
                       viewBox="0 0 32 32"
                     >
@@ -456,7 +453,7 @@ export default function Navbar() {
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      fill="#262626"
+                      fill="#FFFFFF"
                       className="w-7 h-7 sm:w-8 sm:h-8"
                       viewBox="-143 145 512 512"
                     >
@@ -473,7 +470,7 @@ export default function Navbar() {
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      fill="#262626"
+                      fill="#FFFFFF"
                       className="w-7 h-7 sm:w-8 sm:h-8"
                       viewBox="0 0 512 512"
                     >
@@ -489,7 +486,7 @@ export default function Navbar() {
 
                 <a
                   href="mailto:letstalk@ohdesignstudio.com"
-                  className="hover:underline"
+                  className="hover:text-[#F8E01F]"
                 >
                   letstalk@ohdesignstudio.com
                 </a>

@@ -5,7 +5,7 @@ import Section from "@/components/layout/Section";
 export default function HeroSection() {
   return (
     <div className="pt-[var(--header-h)]">
-      <Section className="bg-[#F8E01F] min-h-[min(calc(100vh-var(--header-h)),700px)] flex items-center py-12 md:py-16 lg:py-16">
+      <Section className="bg-[#F8E01F] min-h-[calc(100vh-var(--header-h))] flex items-center py-12 md:py-16 lg:py-16">
         <Container>
           <div className="max-w-6xl">
             <h1 className="font-display text-[clamp(2.15rem,5.1vw,4.75rem)] font-bold leading-[1.06] tracking-[-0.025em] text-black">
